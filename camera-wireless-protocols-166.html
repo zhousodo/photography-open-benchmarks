@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Camera Wireless &amp; USB Tethering Protocol Benchmark (166 Bodies, 22 Stacks)</title>
+  <meta name="description" content="CC-BY-4.0 dataset analyzing 166 Sony, Canon, Nikon, Fujifilm, and Ricoh GR camera protocol profiles (2010–2026): 22 PTP/IP, CCAPI, SSH, PCSS &amp; HTTP stacks, Wi-Fi 5GHz vs 2.4GHz splits, and 52 setup pitfalls.">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://zhousodo.github.io/photography-open-benchmarks/camera-wireless-protocols-166.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photography Open Benchmarks (CC-BY-4.0)">
+  <meta property="og:title" content="2026 Camera Wireless &amp; USB Tethering Protocol Benchmark (166 Bodies, 22 Stacks)">
+  <meta property="og:description" content="CC-BY-4.0 dataset analyzing 166 Sony, Canon, Nikon, Fujifilm, and Ricoh GR camera protocol profiles (2010–2026): 22 PTP/IP, CCAPI, SSH, PCSS &amp; HTTP stacks, Wi-Fi 5GHz vs 2.4GHz splits, and 52 setup pitfalls.">
+  <meta property="og:url" content="https://zhousodo.github.io/photography-open-benchmarks/camera-wireless-protocols-166.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2026 Camera Wireless &amp; USB Tethering Protocol Benchmark (166 Bodies, 22 Stacks)">
+  <meta name="twitter:description" content="CC-BY-4.0 dataset analyzing 166 Sony, Canon, Nikon, Fujifilm, and Ricoh GR camera protocol profiles (2010–2026): 22 PTP/IP, CCAPI, SSH, PCSS &amp; HTTP stacks, Wi-Fi 5GHz vs 2.4GHz splits, and 52 setup pitfalls.">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://zhousodo.github.io/photography-open-benchmarks/camera-wireless-protocols-166.html#dataset",
+  "name": "2026 Camera Wireless & USB Tethering Protocol Study (166 Camera Bodies)",
+  "description": "All counts are deterministically aggregated from the 166 real camera YAML protocol profiles shipped in Zlens 0.0.57+71 (published in data/zlens-cameras.json), spanning 2010–2026 Sony, Canon, Nikon, FUJIFILM and Ricoh GR bodies (Leica and Hasselblad excluded). Key limitation: only 1 of 166 models (Sony α7C II, ILCE-7CM2) has a historical E0 physical-device test log in the repository; the remaining 165 entries are protocol-derived profiles awaiting physical hardware validation. These figures measure documented protocol architecture and recurring setup pitfalls, not measured wireless transfer speeds or field reliability rates.",
+  "url": "https://zhousodo.github.io/photography-open-benchmarks/camera-wireless-protocols-166.html",
+  "sameAs": [
+    "https://cameraworkflow.com/lab/camera-protocols-2026/",
+    "https://lenscript.cn/lab/camera-protocols-2026/"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "creator": {
+    "@type": "Organization",
+    "@id": "https://lenscript.cn/#organization",
+    "name": "Camera Workflow by Lenscript",
+    "url": "https://cameraworkflow.com/"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://cameraworkflow.com/data/camera-protocols-2026.json"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://cameraworkflow.com/data/zlens-cameras.json"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Photography Open Benchmarks</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview &amp; Catalog</a>
+          <a href="c2pa-ai-metadata-benchmark-2026.html">C2PA &amp; AI Matrix (2026)</a>
+          <a href="camera-wireless-protocols-166.html" aria-current="page">166-Camera Protocols</a>
+          <a href="exif-survival-matrix.html">EXIF Survival Matrix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Dataset 02 · PTP/IP, SSH Access Auth, Canon CCAPI, Fuji PCSS &amp; Ricoh HTTP/WS</span>
+      <h1>2026 Camera Wireless &amp; USB Protocol Study (166 Bodies Across 5 Brands)</h1>
+      <p class="lead">Deterministic aggregation of 166 camera control profiles (2010–2026) spanning Sony, Canon, Nikon, FUJIFILM, and Ricoh GR — cataloging 22 distinct transport/authentication stacks and 52 recurring field connection pitfalls.</p>
+      <div class="meta-strip">
+        <span>Updated: 2026-12-08</span>
+        <span>USB: 166/166 (100%) · Wi-Fi: 140 (84.3%) · BLE: 131 (78.9%)</span>
+        <span>Full Directory: <a href="https://cameraworkflow.com/products/zlens/cameras/">166-Camera Profiles</a> · <a href="https://cameraworkflow.com/lab/camera-protocols-2026/">Full Study</a></span>
+      </div>
+    </section>
+
+    <section id="honest-disclosure">
+      <h2>1. Methodology &amp; Honest Hardware Verification Boundary (1 / 166 Physical E0 Log)</h2>
+      <div class="callout">
+        <strong>Physical Hardware Verification Disclosure:</strong> All counts are deterministically aggregated from the 166 real camera YAML protocol profiles shipped in Zlens 0.0.57+71 (published in data/zlens-cameras.json), spanning 2010–2026 Sony, Canon, Nikon, FUJIFILM and Ricoh GR bodies (Leica and Hasselblad excluded). Key limitation: only 1 of 166 models (Sony α7C II, ILCE-7CM2) has a historical E0 physical-device test log in the repository; the remaining 165 entries are protocol-derived profiles awaiting physical hardware validation. These figures measure documented protocol architecture and recurring setup pitfalls, not measured wireless transfer speeds or field reliability rates.
+        For dedicated open-source Nikon Z wireless &amp; USB-C monitoring (verified on Nikon ZR / Z9 / Z5II), see <a href="https://cameraworkflow.com/products/zimuth/">Zimuth (Apache-2.0)</a>.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Brand-Level Transport, Wi-Fi Band &amp; Verification Breakdown (166 Profiles; Leica &amp; Hasselblad Excluded)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Brand &amp; RAW</th>
+              <th scope="col">Bodies (% Fleet)</th>
+              <th scope="col">Release Span</th>
+              <th scope="col">Physical Transports</th>
+              <th scope="col">Wi-Fi Band Split</th>
+              <th scope="col">Verification Tier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sony</strong> <span class="mono">(ARW)</span></td>
+              <td class="mono">40 (24.1%)</td>
+              <td class="mono">2014–2026</td>
+              <td class="mono">USB 40 · Wi-Fi 25 · BLE 35</td>
+              <td class="mono">5GHz: 24 · 2.4GHz-only: 1</td>
+              <td class="mono">1 E0 / 39 profiled</td>
+            </tr>
+            <tr>
+              <td><strong>Canon</strong> <span class="mono">(CR3 / CR2)</span></td>
+              <td class="mono">46 (27.7%)</td>
+              <td class="mono">2012–2026</td>
+              <td class="mono">USB 46 · Wi-Fi 41 · BLE 35</td>
+              <td class="mono">5GHz: 11 · 2.4GHz-only: 30</td>
+              <td class="mono">0 E0 / 46 profiled</td>
+            </tr>
+            <tr>
+              <td><strong>Nikon</strong> <span class="mono">(NEF)</span></td>
+              <td class="mono">39 (23.5%)</td>
+              <td class="mono">2010–2026</td>
+              <td class="mono">USB 39 · Wi-Fi 33 · BLE 26</td>
+              <td class="mono">5GHz: 20 · 2.4GHz-only: 13</td>
+              <td class="mono">0 E0 / 39 profiled</td>
+            </tr>
+            <tr>
+              <td><strong>FUJIFILM</strong> <span class="mono">(RAF)</span></td>
+              <td class="mono">34 (20.5%)</td>
+              <td class="mono">2014–2026</td>
+              <td class="mono">USB 34 · Wi-Fi 34 · BLE 28</td>
+              <td class="mono">5GHz: 14 · 2.4GHz-only: 20</td>
+              <td class="mono">0 E0 / 34 profiled</td>
+            </tr>
+            <tr>
+              <td><strong>Ricoh GR</strong> <span class="mono">(DNG)</span></td>
+              <td class="mono">7 (4.2%)</td>
+              <td class="mono">2019–2026</td>
+              <td class="mono">USB 7 · Wi-Fi 7 · BLE 7</td>
+              <td class="mono">5GHz: 0 · 2.4GHz-only: 0</td>
+              <td class="mono">0 E0 / 7 profiled</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="protocol-stacks">
+      <h2>2. All 22 Distinct Camera Remote &amp; Tethering Protocol Stacks</h2>
+      <p class="section-intro">Modern mirrorless tethering is fragmented across incompatible PTP/IP dialects, mandatory EU RED SSH tunnels on newer Sony bodies, one-time Canon CCAPI developer activations, Fujifilm PCSS vs port 55740 camera-AP modes, and Ricoh GR's HTTP+WebSocket REST API.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Distribution of 22 Protocol Stacks Across 166 Camera Bodies</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Protocol Stack</th>
+              <th scope="col">Camera Count</th>
+              <th scope="col">Share of Fleet</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1</td>
+              <td><strong>Fujifilm PCSS Tether (USB + Wi-Fi) + AP 55740</strong></td>
+              <td class="mono">20</td>
+              <td class="mono">12%</td>
+            </tr>
+            <tr>
+              <td class="mono">2</td>
+              <td><strong>Nikon PTP/IP (Camera AP Only)</strong></td>
+              <td class="mono">19</td>
+              <td class="mono">11.4%</td>
+            </tr>
+            <tr>
+              <td class="mono">3</td>
+              <td><strong>Canon CCAPI (Activation) + EOS PTP/IP</strong></td>
+              <td class="mono">18</td>
+              <td class="mono">10.8%</td>
+            </tr>
+            <tr>
+              <td class="mono">4</td>
+              <td><strong>Sony PTP/IP Mode 3 (Optional SSH)</strong></td>
+              <td class="mono">17</td>
+              <td class="mono">10.2%</td>
+            </tr>
+            <tr>
+              <td class="mono">5</td>
+              <td><strong>Sony PTP-USB Mode 2</strong></td>
+              <td class="mono">15</td>
+              <td class="mono">9%</td>
+            </tr>
+            <tr>
+              <td class="mono">6</td>
+              <td><strong>Canon EOS PTP/IP</strong></td>
+              <td class="mono">11</td>
+              <td class="mono">6.6%</td>
+            </tr>
+            <tr>
+              <td class="mono">7</td>
+              <td><strong>Fujifilm AP 55740 (Gallery + Exp. Remote) + USB MTP</strong></td>
+              <td class="mono">11</td>
+              <td class="mono">6.6%</td>
+            </tr>
+            <tr>
+              <td class="mono">8</td>
+              <td><strong>Nikon PTP/IP (AP + STA)</strong></td>
+              <td class="mono">9</td>
+              <td class="mono">5.4%</td>
+            </tr>
+            <tr>
+              <td class="mono">9</td>
+              <td><strong>Ricoh GR /v1/* HTTP+WS AP + USB Read-Only MTP</strong></td>
+              <td class="mono">7</td>
+              <td class="mono">4.2%</td>
+            </tr>
+            <tr>
+              <td class="mono">10</td>
+              <td><strong>Canon CCAPI (Built-in) + EOS PTP/IP</strong></td>
+              <td class="mono">5</td>
+              <td class="mono">3%</td>
+            </tr>
+            <tr>
+              <td class="mono">11</td>
+              <td><strong>Canon EOS PTP-USB</strong></td>
+              <td class="mono">5</td>
+              <td class="mono">3%</td>
+            </tr>
+            <tr>
+              <td class="mono">12</td>
+              <td><strong>Sony PTP/IP (1st-Gen Wireless PC Remote)</strong></td>
+              <td class="mono">5</td>
+              <td class="mono">3%</td>
+            </tr>
+            <tr>
+              <td class="mono">13</td>
+              <td><strong>Nikon PTP-USB</strong></td>
+              <td class="mono">4</td>
+              <td class="mono">2.4%</td>
+            </tr>
+            <tr>
+              <td class="mono">14</td>
+              <td><strong>Nikon PTP-USB (+ WU-1a Trial AP)</strong></td>
+              <td class="mono">4</td>
+              <td class="mono">2.4%</td>
+            </tr>
+            <tr>
+              <td class="mono">15</td>
+              <td><strong>Canon CCAPI (Activation, Wi-Fi Only)</strong></td>
+              <td class="mono">3</td>
+              <td class="mono">1.8%</td>
+            </tr>
+            <tr>
+              <td class="mono">16</td>
+              <td><strong>Canon Smartphone Wi-Fi + EOS USB</strong></td>
+              <td class="mono">3</td>
+              <td class="mono">1.8%</td>
+            </tr>
+            <tr>
+              <td class="mono">17</td>
+              <td><strong>Sony PTP/IP Mode 3 (SSH Mandatory)</strong></td>
+              <td class="mono">3</td>
+              <td class="mono">1.8%</td>
+            </tr>
+            <tr>
+              <td class="mono">18</td>
+              <td><strong>Fujifilm USB Tether + AP 55740</strong></td>
+              <td class="mono">2</td>
+              <td class="mono">1.2%</td>
+            </tr>
+            <tr>
+              <td class="mono">19</td>
+              <td><strong>Nikon PTP-USB (BLE Thumbnails Only)</strong></td>
+              <td class="mono">2</td>
+              <td class="mono">1.2%</td>
+            </tr>
+            <tr>
+              <td class="mono">20</td>
+              <td><strong>Canon CCAPI (Built-in, Wi-Fi Only)</strong></td>
+              <td class="mono">1</td>
+              <td class="mono">0.6%</td>
+            </tr>
+            <tr>
+              <td class="mono">21</td>
+              <td><strong>Fujifilm Browser Remote / Tether (Pending Manual)</strong></td>
+              <td class="mono">1</td>
+              <td class="mono">0.6%</td>
+            </tr>
+            <tr>
+              <td class="mono">22</td>
+              <td><strong>Nikon PTP-USB (+ WU-1b Trial AP)</strong></td>
+              <td class="mono">1</td>
+              <td class="mono">0.6%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pitfall-codes">
+      <h2>3. Top 18 Recurring Camera Tethering Pitfalls (Out of 52 Documented Codes)</h2>
+      <p class="section-intro">Extracted from the per-model setup rules in <a href="https://cameraworkflow.com/products/zlens/">Zlens Camera Remote &amp; Tethering</a> (<a href="https://lenscript.cn/products/zlens/">掌镜 Zlens</a>). All 52 codes are available in the raw JSON dataset.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Most Frequent Firmware &amp; Menu Pitfalls Blocking Wireless or USB Tethering</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pitfall Code</th>
+              <th scope="col">Affected Bodies</th>
+              <th scope="col">Brands</th>
+              <th scope="col">Field Remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>fuji_disable_3m_resize</code></td>
+              <td class="mono">33 (19.9%)</td>
+              <td class="mono">fujifilm</td>
+              <td>Turn off default 'Resize Image for Smartphone (3M)' in the camera Setup menu before transferring full-size JPEG/RAF</td>
+            </tr>
+            <tr>
+              <td><code>canon_wifi_24ghz_only</code></td>
+              <td class="mono">30 (18.1%)</td>
+              <td class="mono">canon</td>
+              <td>Built-in Wi-Fi hotspot is 2.4 GHz only; ensure phone scans 2.4 GHz</td>
+            </tr>
+            <tr>
+              <td><code>canon_ccapi_activation_required</code></td>
+              <td class="mono">21 (12.7%)</td>
+              <td class="mono">canon</td>
+              <td>CCAPI requires one-time activation via Canon PC Developer Tool; unactivated EOS bodies fall back to EOS PTP/IP 15740</td>
+            </tr>
+            <tr>
+              <td><code>fuji_tether_pcss_full</code></td>
+              <td class="mono">20 (12%)</td>
+              <td class="mono">fujifilm</td>
+              <td>Supports USB and wireless PCSS tethering (tether menu family pending manual); camera AP 55740 adds gallery import and experimental live view/shutter</td>
+            </tr>
+            <tr>
+              <td><code>usb_pid_unregistered</code></td>
+              <td class="mono">20 (12%)</td>
+              <td class="mono">canon, fujifilm, nikon, sony</td>
+              <td>USB PC-remote PID is not yet registered; profile resolves via model name after PTP handshake</td>
+            </tr>
+            <tr>
+              <td><code>sony_ssh_optional</code></td>
+              <td class="mono">16 (9.6%)</td>
+              <td class="mono">sony</td>
+              <td>Uses Creators' App / Mode 3 stack with Access Auth on routers/hotspots (direct camera AP skips SSH)</td>
+            </tr>
+            <tr>
+              <td><code>usb_otg_data_cable_required</code></td>
+              <td class="mono">16 (9.6%)</td>
+              <td class="mono">canon, nikon</td>
+              <td>Requires a data-capable USB OTG cable (not charge-only) and extended camera Auto Power Off for large RAW batches</td>
+            </tr>
+            <tr>
+              <td><code>sony_ble_wake_only</code></td>
+              <td class="mono">15 (9%)</td>
+              <td class="mono">sony</td>
+              <td>Bluetooth handles shutter, GPS sync and wake only; live view and original transfers require Wi-Fi or USB-C</td>
+            </tr>
+            <tr>
+              <td><code>sony_usb_only_pc_remote</code></td>
+              <td class="mono">15 (9%)</td>
+              <td class="mono">sony</td>
+              <td>Official PC Remote is USB-only on this body (no deprecated PlayMemories JSON-RPC); Zlens guides to USB-C</td>
+            </tr>
+            <tr>
+              <td><code>nikon_ap_only_no_sta</code></td>
+              <td class="mono">14 (8.4%)</td>
+              <td class="mono">nikon</td>
+              <td>Wireless supports camera AP only (router/phone hotspot STA is unsupported and blocked); USB-C provides full remote control</td>
+            </tr>
+            <tr>
+              <td><code>nikon_ble_2mb_limit</code></td>
+              <td class="mono">14 (8.4%)</td>
+              <td class="mono">nikon</td>
+              <td>SnapBridge Bluetooth auto-link sends 2MB copies only; switch to Wi-Fi or USB-C for full NEF originals and live view</td>
+            </tr>
+            <tr>
+              <td><code>fuji_secure_ble_fw</code></td>
+              <td class="mono">13 (7.8%)</td>
+              <td class="mono">fujifilm</td>
+              <td>2025–2026 EU RED security firmware removes manual Wi-Fi AP menu; launch hidden WPA2 hotspot via Secure BLE handover</td>
+            </tr>
+            <tr>
+              <td><code>sony_startup_wait_3s</code></td>
+              <td class="mono">12 (7.2%)</td>
+              <td class="mono">sony</td>
+              <td>Allow ~3 seconds of startup stabilization after connecting before the first shutter release</td>
+            </tr>
+            <tr>
+              <td><code>canon_no_ccapi_ptpip</code></td>
+              <td class="mono">11 (6.6%)</td>
+              <td class="mono">canon</td>
+              <td>No CCAPI support; built-in Wi-Fi connects over EOS private PTP/IP (port 15740)</td>
+            </tr>
+            <tr>
+              <td><code>fuji_non_tether_ap_experimental</code></td>
+              <td class="mono">11 (6.6%)</td>
+              <td class="mono">fujifilm</td>
+              <td>Body lacks USB/wireless PCSS tether menu so USB-C is read-only MTP import; camera AP 55740 offers gallery import plus experimental live view/shutter (exposure/AF/video/bulb fail-closed on XApp AP)</td>
+            </tr>
+            <tr>
+              <td><code>canon_choose_usb_app</code></td>
+              <td class="mono">10 (6%)</td>
+              <td class="mono">canon</td>
+              <td>Set camera 'Choose USB connection app' to 'Photo import/remote control' rather than 'Connect to iPhone'</td>
+            </tr>
+            <tr>
+              <td><code>canon_ccapi_min_fw</code></td>
+              <td class="mono">9 (5.4%)</td>
+              <td class="mono">canon</td>
+              <td>CCAPI requires camera firmware 1.1.0 or later</td>
+            </tr>
+            <tr>
+              <td><code>nikon_sta_supported</code></td>
+              <td class="mono">8 (4.8%)</td>
+              <td class="mono">nikon</td>
+              <td>On Nikon STA whitelist: supports camera AP, shared router, and phone hotspot (STA) modes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Photography Open Benchmarks &amp; Reproducible Datasets</strong> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC-BY-4.0</a>.</p>
+        <p>Maintained by <a href="https://cameraworkflow.com/">Camera Workflow</a> &amp; <a href="https://lenscript.cn/">Lenscript (光子方程)</a> · Contact: <a href="mailto:donaldkuke@gmail.com">donaldkuke@gmail.com</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="https://cameraworkflow.com/lab/">18 Zero-Upload Lab Tools</a>
+        <a href="https://cameraworkflow.com/llms.txt">cameraworkflow.com/llms.txt</a>
+        <a href="https://lenscript.cn/llms.txt">lenscript.cn/llms.txt</a>
+        <a href="sitemap.xml">Sitemap XML</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

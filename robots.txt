@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zhousodo.github.io/photography-open-benchmarks/sitemap.xml

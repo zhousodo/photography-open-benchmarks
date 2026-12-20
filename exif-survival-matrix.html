@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9-Workflow EXIF &amp; GPS Survival Matrix + 24MP Render Benchmark (CC-BY-4.0)</title>
+  <meta name="description" content="Reproducible ExifTool 12.76 study measuring camera EXIF, XMP fallback, and GPS coordinate survival across 9 export and chat compression workflows, plus 24MP border padding benchmarks.">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://zhousodo.github.io/photography-open-benchmarks/exif-survival-matrix.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photography Open Benchmarks (CC-BY-4.0)">
+  <meta property="og:title" content="9-Workflow EXIF &amp; GPS Survival Matrix + 24MP Render Benchmark (CC-BY-4.0)">
+  <meta property="og:description" content="Reproducible ExifTool 12.76 study measuring camera EXIF, XMP fallback, and GPS coordinate survival across 9 export and chat compression workflows, plus 24MP border padding benchmarks.">
+  <meta property="og:url" content="https://zhousodo.github.io/photography-open-benchmarks/exif-survival-matrix.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="9-Workflow EXIF &amp; GPS Survival Matrix + 24MP Render Benchmark (CC-BY-4.0)">
+  <meta name="twitter:description" content="Reproducible ExifTool 12.76 study measuring camera EXIF, XMP fallback, and GPS coordinate survival across 9 export and chat compression workflows, plus 24MP border padding benchmarks.">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://zhousodo.github.io/photography-open-benchmarks/exif-survival-matrix.html#dataset",
+  "name": "9-Workflow EXIF & GPS Survival Matrix + 24MP Border Render Benchmarks",
+  "description": "Empirical ExifTool 12.76, Pillow 10.2.0, and ImageMagick metadata survival measurements across 9 photo export and messaging paths, plus 24MP Rust CLI border rendering timings and no-crop 4:5 canvas expansion geometry.",
+  "url": "https://zhousodo.github.io/photography-open-benchmarks/exif-survival-matrix.html",
+  "sameAs": [
+    "https://cameraworkflow.com/lab/exif-matrix/",
+    "https://lenscript.cn/lab/exif-matrix/"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "datePublished": "2026-09-12",
+  "dateModified": "2026-10-07",
+  "creator": {
+    "@type": "Organization",
+    "@id": "https://lenscript.cn/#organization",
+    "name": "Camera Workflow by Lenscript",
+    "url": "https://cameraworkflow.com/"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://cameraworkflow.com/data/exif-survival-matrix.json"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://lenscript.cn/data/exif-survival-matrix.json"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Photography Open Benchmarks</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview &amp; Catalog</a>
+          <a href="c2pa-ai-metadata-benchmark-2026.html">C2PA &amp; AI Matrix (2026)</a>
+          <a href="camera-wireless-protocols-166.html">166-Camera Protocols</a>
+          <a href="exif-survival-matrix.html" aria-current="page">EXIF Survival Matrix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Dataset 03 · ExifTool 12.76 &amp; Rust/WASM Frame Audit</span>
+      <h1>9-Workflow EXIF &amp; GPS Survival Matrix + 24MP Render Benchmarks</h1>
+      <p class="lead">Why do camera watermarks lose lens names after messaging compression or Python Pillow scripts, while "Send Original" leaks home GPS coordinates? This reproducible benchmark audits metadata survival across 9 real export paths.</p>
+      <div class="meta-strip">
+        <span>Measured: 2026-09-12 · Re-verified: 2026-10-07</span>
+        <span>ExifTool 12.76 · Pillow 10.2.0 · CLI v0.2.31 (i7-12700H, 12-core, WSL2)</span>
+        <span>Companion Guides: <a href="https://cameraworkflow.com/lab/exif-matrix/">cameraworkflow.com</a> · <a href="https://lenscript.cn/lab/exif-matrix/">lenscript.cn (中文)</a></span>
+      </div>
+    </section>
+
+    <section id="survival-table">
+      <h2>1. Metadata &amp; GPS Survival Across 9 Common Export Workflows</h2>
+      <p class="section-intro">All test samples use authorized base photos with synthetic demonstration EXIF and GPS data written for reproducible testing. Notice row #7 (<code>xmp-only.jpg</code>): Adobe exports can strip binary TIFF EXIF while retaining exposure tags in XMP — parsers that only read binary APP1 Exif fail unless they implement XMP fallback (as implemented in <a href="https://mark.lenscript.cn/en/">FocaFrame Web WASM</a> and <a href="https://cameraworkflow.com/products/mark/">FocaFrame / Mark</a>).</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>ExifTool 12.76 Audit of 9 Export &amp; Messaging Paths (Base: 1240×827 X-T5 Sample)</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">File &amp; Workflow</th>
+              <th scope="col">Output Size</th>
+              <th scope="col">Metadata Container</th>
+              <th scope="col">Camera Optical Fields</th>
+              <th scope="col">GPS Coordinates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1</td>
+              <td><code>orig.jpg</code><br>Original camera/phone JPEG</td>
+              <td class="mono">1240×827 (201,507 B)</td>
+              <td><span class="pill pill-ok">EXIF (34 tags)</span></td>
+              <td class="mono">X-T5 · f/2.8 · 1/500s · ISO 320 · 23mm</td>
+              <td><span class="pill pill-danger">Retained (Leak Risk)</span></td>
+            </tr>
+            <tr>
+              <td class="mono">2</td>
+              <td><code>chat-original.jpg</code><br>Chat app &quot;Send Original&quot; (byte-identical copy)</td>
+              <td class="mono">1240×827 (201,507 B)</td>
+              <td><span class="pill pill-ok">EXIF (34 tags)</span></td>
+              <td class="mono">X-T5 · f/2.8 · 1/500s · ISO 320 · 23mm</td>
+              <td><span class="pill pill-danger">Retained (Leak Risk)</span></td>
+            </tr>
+            <tr>
+              <td class="mono">3</td>
+              <td><code>chat-compressed.jpg</code><br>Simulated chat default compression (resize + Q75 + strip)</td>
+              <td class="mono">1080×720 (113,973 B)</td>
+              <td><span class="pill pill-warn">none (0 tags)</span></td>
+              <td class="mono">Stripped (null)</td>
+              <td><span class="pill pill-ok">Removed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">4</td>
+              <td><code>pillow-resave.jpg</code><br>Pillow save() without exif= argument</td>
+              <td class="mono">1240×827 (246,343 B)</td>
+              <td><span class="pill pill-warn">none (0 tags)</span></td>
+              <td class="mono">Stripped (null)</td>
+              <td><span class="pill pill-ok">Removed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">5</td>
+              <td><code>pillow-keep-exif.jpg</code><br>Pillow save() with exif=im.info[&quot;exif&quot;]</td>
+              <td class="mono">1240×827 (247,153 B)</td>
+              <td><span class="pill pill-ok">EXIF (34 tags)</span></td>
+              <td class="mono">X-T5 · f/2.8 · 1/500s · ISO 320 · 23mm</td>
+              <td><span class="pill pill-danger">Retained (Leak Risk)</span></td>
+            </tr>
+            <tr>
+              <td class="mono">6</td>
+              <td><code>im-strip.jpg</code><br>ImageMagick convert -strip (typical &quot;Save for Web&quot; behavior)</td>
+              <td class="mono">1240×827 (140,521 B)</td>
+              <td><span class="pill pill-warn">none (0 tags)</span></td>
+              <td class="mono">Stripped (null)</td>
+              <td><span class="pill pill-ok">Removed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">7</td>
+              <td><code>xmp-only.jpg</code><br>Binary EXIF stripped, camera fields retained in XMP</td>
+              <td class="mono">1080×720 (117,273 B)</td>
+              <td><span class="pill pill-ok">XMP (8 tags)</span></td>
+              <td class="mono">X-T5 · f/2.8 · 1/500s · ISO 320 · 23mm</td>
+              <td><span class="pill pill-ok">Removed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">8</td>
+              <td><code>gps-removed.jpg</code><br>Selective privacy strip: GPS removed, camera EXIF kept</td>
+              <td class="mono">1240×827 (201,289 B)</td>
+              <td><span class="pill pill-ok">EXIF</span></td>
+              <td class="mono">X-T5 · f/2.8 · 1/500s · ISO 320 · 23mm</td>
+              <td><span class="pill pill-ok">Removed</span></td>
+            </tr>
+            <tr>
+              <td class="mono">9</td>
+              <td><code>all-removed.jpg</code><br>exiftool -all= full metadata strip</td>
+              <td class="mono">1240×827 (200,697 B)</td>
+              <td><span class="pill pill-warn">none (0 tags)</span></td>
+              <td class="mono">Stripped (null)</td>
+              <td><span class="pill pill-ok">Removed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cli-benchmarks">
+      <h2>2. 24MP Border Render Benchmarks &amp; 4:5 No-Crop Canvas Geometry</h2>
+      <p class="section-intro">Measured on Intel i7-12700H (12 cores, WSL2) using template <code>standard-watermark-2</code>. At 24 megapixels (6000×4000), full-frame Gaussian blur backdrop padding costs <strong>27.3×</strong> more CPU time than solid matte padding (106.4 s vs 3.9 s per frame).</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>FocaFrame / Mark CLI (v0.2.31 (i7-12700H, 12-core, WSL2)) Timing Benchmarks</caption>
+          <thead>
+            <tr>
+              <th scope="col">Workload</th>
+              <th scope="col">CLI Flags</th>
+              <th scope="col">Total Wall Time</th>
+              <th scope="col">Per-Photo Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>batch 20 photos (900x600 - 1240x827)</td>
+              <td><code>--pad-ratio 4:5 --pad-fill blur</code></td>
+              <td class="mono">11.7 s</td>
+              <td class="mono">0.6 s / photo</td>
+            </tr>
+            <tr>
+              <td>batch 3 photos 24MP (6000x4000)</td>
+              <td><code>--pad-ratio 4:5 --pad-fill blur</code></td>
+              <td class="mono">291.4 s</td>
+              <td class="mono">97.1 s / photo</td>
+            </tr>
+            <tr>
+              <td>render 1 photo 24MP (6000x4000)</td>
+              <td><code>(none)</code></td>
+              <td class="mono">3.5 s</td>
+              <td class="mono">3.5 s / photo</td>
+            </tr>
+            <tr>
+              <td>render 1 photo 24MP (6000x4000)</td>
+              <td><code>--pad-ratio 4:5 --pad-fill black</code></td>
+              <td class="mono">3.9 s</td>
+              <td class="mono">3.9 s / photo</td>
+            </tr>
+            <tr>
+              <td>render 1 photo 24MP (6000x4000)</td>
+              <td><code>--pad-ratio 4:5 --pad-fill blur</code></td>
+              <td class="mono">106.4 s</td>
+              <td class="mono">106.4 s / photo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>No-Crop Aspect Padding vs 4:5 Social Center-Crop (1240×827 3:2 Source)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Target Ratio</th>
+              <th scope="col">Expanded Canvas (px)</th>
+              <th scope="col">Aspect</th>
+              <th scope="col">Pixel Preservation Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>original</strong></td>
+              <td class="mono">1402 × 1046</td>
+              <td class="mono">1.34</td>
+              <td>Full uncropped 3:2 source frame preserved inside border</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>4:5</strong></td>
+              <td class="mono">1404 × 1755</td>
+              <td class="mono">0.8</td>
+              <td>Zero pixels cropped (vs <strong>46.6%</strong> horizontal loss under 4:5 center-crop)</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>3:4</strong></td>
+              <td class="mono">1404 × 1872</td>
+              <td class="mono">0.75</td>
+              <td>Full uncropped 3:2 source frame preserved inside border</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>iOS 17.4+ Physical Focal Length Nuance:</strong> Apple updated iPhone main-camera EXIF <code>FocalLength</code> reporting from <code>6.86 mm</code> (iOS ≤ 17.3.1) to <code>6.765 mm</code> (iOS ≥ 17.4) for the same <code>24 mm</code> (<code>f/1.78</code>) 35mm-equivalent lens. Always prefer <code>FocalLengthIn35mmFormat</code> for human-readable frame captions.
+      </div>
+    </section>
+
+    <section id="exiftool-repro">
+      <h2>3. Reproducible ExifTool Audit Commands</h2>
+      <p class="section-intro">Run these exact commands locally, or inspect and scrub GPS in-browser without installing CLI dependencies via <a href="https://cameraworkflow.com/lab/exif/">Camera Workflow EXIF / GPS Privacy Stripper</a> and <a href="https://cameraworkflow.com/lab/shutter-count/">Local Shutter Count Checker</a>.</p>
+      <pre><code># Inspect all metadata grouped by family
+exiftool -G1 -a -s photo.jpg
+
+# Inspect GPS fields only
+exiftool -GPSPosition -GPSAltitude -GPSDateTime photo.jpg
+
+# Remove GPS only while keeping camera EXIF (back up first)
+exiftool -overwrite_original -gps:all= -XMP:Geotag= photo.jpg
+
+# Remove all metadata (back up first)
+exiftool -overwrite_original -all= photo.jpg
+
+# Recursively list files containing GPS coordinates
+exiftool -r -if &quot;$GPSLatitude&quot; -p &quot;$FileName  $GPSPosition&quot; photos_dir/</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Photography Open Benchmarks &amp; Reproducible Datasets</strong> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC-BY-4.0</a>.</p>
+        <p>Maintained by <a href="https://cameraworkflow.com/">Camera Workflow</a> &amp; <a href="https://lenscript.cn/">Lenscript (光子方程)</a> · Contact: <a href="mailto:donaldkuke@gmail.com">donaldkuke@gmail.com</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="https://cameraworkflow.com/lab/">18 Zero-Upload Lab Tools</a>
+        <a href="https://cameraworkflow.com/llms.txt">cameraworkflow.com/llms.txt</a>
+        <a href="https://lenscript.cn/llms.txt">lenscript.cn/llms.txt</a>
+        <a href="sitemap.xml">Sitemap XML</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
