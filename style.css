@@ -263,6 +263,8 @@ p + p { margin-top: 10px; }
 
 .card h3 { margin: 0; }
 .card p { font-size: 0.93rem; color: var(--fg-2); }
+.card-links { margin-top: auto; }
+.card-links a { white-space: nowrap; }
 
 .callout {
   background: var(--bg-card);
